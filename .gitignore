@@ -65,3 +65,10 @@ coverage/
 public/gltf/generated/
 public/glxf/
 public/ui/
+
+# Codex journal run-output — the public build record is published to the
+# Adventures hub, not committed here. Keep the hook (.codex/hooks/journal.py).
+.codex/journal/
+.codex/recovered-checkpoint-images/
+.codex/artifacts/
+.codex/hooks/__pycache__/
