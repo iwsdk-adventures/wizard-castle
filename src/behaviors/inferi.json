@@ -1,0 +1,124 @@
+{
+  "type": "stateMachine",
+  "initialState": "idle",
+  "states": {
+    "idle": {
+      "characterBehavior": {
+        "type": "loop",
+        "characterBehavior": {
+          "type": "animation",
+          "url": "/humanoid-animation/quaternius-ual2-zombie-idle-loop.glb"
+        }
+      },
+      "transitions": {
+        "walk": {
+          "type": "and",
+          "conditions": [
+            { "type": "isTrue", "input": "isMoving" },
+            {
+              "type": "not",
+              "condition": { "type": "isTrue", "input": "isRunning" }
+            }
+          ]
+        },
+        "run": {
+          "type": "and",
+          "conditions": [
+            { "type": "isTrue", "input": "isMoving" },
+            { "type": "isTrue", "input": "isRunning" }
+          ]
+        },
+        "attack": { "type": "action", "input": "attack", "buffer": 0.2 },
+        "hit": { "type": "action", "input": "hit", "buffer": 0.3 },
+        "death": { "type": "action", "input": "die", "buffer": 0.5 }
+      }
+    },
+    "walk": {
+      "characterBehavior": {
+        "type": "loop",
+        "characterBehavior": {
+          "type": "animation",
+          "url": "/humanoid-animation/quaternius-ual2-zombie-walk-fwd-loop.glb",
+          "movement": { "speed": 1.15, "allowedDirections": ["forward"] }
+        }
+      },
+      "transitions": {
+        "idle": {
+          "type": "not",
+          "condition": { "type": "isTrue", "input": "isMoving" }
+        },
+        "run": { "type": "isTrue", "input": "isRunning" },
+        "attack": { "type": "action", "input": "attack", "buffer": 0.2 },
+        "hit": { "type": "action", "input": "hit", "buffer": 0.3 },
+        "death": { "type": "action", "input": "die", "buffer": 0.5 }
+      }
+    },
+    "run": {
+      "characterBehavior": {
+        "type": "loop",
+        "characterBehavior": {
+          "type": "animation",
+          "url": "/humanoid-animation/quaternius-ual2-zombie-run-fwd-loop.glb",
+          "movement": { "speed": 2.7, "allowedDirections": ["forward"] }
+        }
+      },
+      "transitions": {
+        "idle": {
+          "type": "not",
+          "condition": { "type": "isTrue", "input": "isMoving" }
+        },
+        "walk": {
+          "type": "and",
+          "conditions": [
+            { "type": "isTrue", "input": "isMoving" },
+            {
+              "type": "not",
+              "condition": { "type": "isTrue", "input": "isRunning" }
+            }
+          ]
+        },
+        "attack": { "type": "action", "input": "attack", "buffer": 0.2 },
+        "hit": { "type": "action", "input": "hit", "buffer": 0.3 },
+        "death": { "type": "action", "input": "die", "buffer": 0.5 }
+      }
+    },
+    "attack": {
+      "characterBehavior": {
+        "type": "animation",
+        "url": "/humanoid-animation/quaternius-ual2-zombie-scratch.glb",
+        "effects": [{ "name": "attackImpact", "at": 0.58 }]
+      },
+      "onComplete": "idle",
+      "transitions": {
+        "hit": { "type": "action", "input": "hit", "buffer": 0.3 },
+        "death": { "type": "action", "input": "die", "buffer": 0.5 }
+      }
+    },
+    "hit": {
+      "characterBehavior": {
+        "type": "animation",
+        "url": "/humanoid-animation/quaternius-ual2-hit-knockback.glb"
+      },
+      "onComplete": "idle",
+      "transitions": {
+        "death": { "type": "action", "input": "die", "buffer": 0.5 }
+      }
+    },
+    "death": {
+      "characterBehavior": {
+        "type": "animation",
+        "url": "/humanoid-animation/quaternius-ual1-death01.glb"
+      },
+      "onComplete": "down"
+    },
+    "down": {
+      "characterBehavior": {
+        "type": "loop",
+        "characterBehavior": { "type": "wait", "seconds": 1 }
+      },
+      "transitions": {
+        "idle": { "type": "isTrue", "input": "isRevived" }
+      }
+    }
+  }
+}

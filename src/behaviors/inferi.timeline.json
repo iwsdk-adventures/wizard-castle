@@ -1,0 +1,23 @@
+{
+  "initial": {
+    "moveDirection": null,
+    "aimDirection": null,
+    "headDirection": [0, 0, 1],
+    "isRunning": false,
+    "isRevived": false
+  },
+  "changes": [
+    { "time": 0.4, "set": { "moveDirection": [0, 0, 1] } },
+    { "time": 1.8, "set": { "isRunning": true } },
+    {
+      "time": 2.8,
+      "set": { "moveDirection": null, "isRunning": false }
+    },
+    { "time": 3.1, "set": { "attack": true } },
+    { "time": 5.2, "set": { "hit": true } },
+    { "time": 6.4, "set": { "die": true } },
+    { "time": 9.2, "set": { "isRevived": true } },
+    { "time": 9.4, "set": { "isRevived": false } },
+    { "time": 10, "set": { "moveDirection": [1, 0, 0] } }
+  ]
+}

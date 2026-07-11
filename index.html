@@ -1,15 +1,356 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>episode-04</title>
+    <meta
+      name="description"
+      content="An immersive spell-casting journey through a moonlit wizarding castle, built with IWSDK."
+    />
+    <link rel="icon" href="data:," />
+    <title>Hogwarts · Castle of Spells</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Georgia, "Times New Roman", serif;
+        --gold: #e7c873;
+        --gold-soft: #ad9456;
+        --ink: #090b12;
+        --glass: rgba(10, 13, 22, 0.72);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body,
+      #scene-container {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #050711;
+      }
+
+      canvas {
+        display: block;
+      }
+
+      .hud {
+        position: fixed;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+        color: #f6f1df;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      }
+
+      .hud::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        box-shadow: inset 0 0 150px 30px rgba(2, 4, 10, 0.48);
+      }
+
+      .masthead {
+        position: absolute;
+        top: max(22px, env(safe-area-inset-top));
+        left: max(24px, env(safe-area-inset-left));
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .crest {
+        width: 34px;
+        height: 42px;
+        border: 1px solid var(--gold);
+        border-radius: 50% 50% 44% 44%;
+        display: grid;
+        place-items: center;
+        color: var(--gold);
+        font-size: 17px;
+        background: rgba(16, 20, 31, 0.75);
+        box-shadow: 0 0 24px rgba(231, 200, 115, 0.18);
+      }
+
+      .title {
+        font-size: clamp(12px, 1.2vw, 16px);
+      }
+
+      .title small {
+        display: block;
+        margin-top: 5px;
+        color: var(--gold-soft);
+        font-size: 8px;
+        letter-spacing: 0.28em;
+      }
+
+      .objective {
+        position: absolute;
+        top: max(24px, env(safe-area-inset-top));
+        right: max(24px, env(safe-area-inset-right));
+        max-width: 330px;
+        padding: 13px 16px 12px;
+        border: 1px solid rgba(231, 200, 115, 0.25);
+        border-radius: 4px;
+        background: linear-gradient(120deg, var(--glass), rgba(18, 23, 38, 0.45));
+        text-align: right;
+        backdrop-filter: blur(8px);
+      }
+
+      .objective-label,
+      .spell-label {
+        color: var(--gold-soft);
+        font-size: 9px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      .objective-copy {
+        margin-top: 5px;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+      }
+
+      #targets-score {
+        color: var(--gold);
+      }
+
+      #monster-status {
+        margin-top: 5px;
+        color: #b8d7c0;
+        font: 9px/1.4 ui-sans-serif, system-ui, sans-serif;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      #spell-reticle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 24px;
+        height: 24px;
+        translate: -50% -50%;
+        border: 1px solid rgba(255, 232, 169, 0.72);
+        border-radius: 50%;
+        box-shadow:
+          0 0 12px rgba(244, 212, 125, 0.4),
+          inset 0 0 10px rgba(244, 212, 125, 0.25);
+        transition: border-color 120ms ease, scale 120ms ease;
+      }
+
+      #spell-reticle::before,
+      #spell-reticle::after {
+        content: "";
+        position: absolute;
+        background: rgba(255, 237, 187, 0.8);
+      }
+
+      #spell-reticle::before {
+        width: 4px;
+        height: 1px;
+        top: 11px;
+        left: 9px;
+      }
+
+      #spell-reticle::after {
+        width: 1px;
+        height: 4px;
+        top: 9px;
+        left: 11px;
+      }
+
+      #spell-reticle.casting {
+        scale: 1.45;
+        border-color: white;
+      }
+
+      #spell-reticle.hit {
+        scale: 1.35;
+        border-color: white !important;
+        box-shadow: 0 0 22px white !important;
+      }
+
+      .spell-card {
+        position: absolute;
+        left: max(24px, env(safe-area-inset-left));
+        bottom: max(26px, env(safe-area-inset-bottom));
+        min-width: 230px;
+        padding-left: 15px;
+        border-left: 2px solid var(--gold);
+      }
+
+      #active-spell {
+        margin-top: 3px;
+        color: #fff8dc;
+        font-size: clamp(22px, 3vw, 36px);
+        font-style: italic;
+        line-height: 1;
+      }
+
+      #spell-description {
+        margin-top: 7px;
+        color: #bdb9ae;
+        font: 10px/1.4 ui-sans-serif, system-ui, sans-serif;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .controls {
+        position: absolute;
+        right: max(24px, env(safe-area-inset-right));
+        bottom: max(26px, env(safe-area-inset-bottom));
+        display: grid;
+        gap: 6px;
+        color: #aaa89f;
+        font: 10px/1.2 ui-sans-serif, system-ui, sans-serif;
+        letter-spacing: 0.08em;
+        text-align: right;
+        text-transform: uppercase;
+      }
+
+      .key {
+        display: inline-block;
+        min-width: 23px;
+        margin-left: 5px;
+        padding: 3px 5px;
+        border: 1px solid rgba(231, 200, 115, 0.35);
+        border-radius: 3px;
+        color: #eee4c8;
+        text-align: center;
+      }
+
+      #broom-status {
+        color: var(--gold);
+      }
+
+      #enter-xr {
+        position: absolute;
+        right: max(24px, env(safe-area-inset-right));
+        top: 112px;
+        z-index: 2;
+        pointer-events: auto;
+        padding: 10px 14px;
+        border: 1px solid rgba(231, 200, 115, 0.55);
+        border-radius: 3px;
+        color: #f4e9c7;
+        background: rgba(12, 15, 24, 0.8);
+        font: 10px ui-sans-serif, system-ui, sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+      }
+
+      #enter-xr:hover {
+        background: rgba(59, 48, 29, 0.85);
+      }
+
+      #loading {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: grid;
+        place-items: center;
+        color: #e8d18c;
+        background:
+          radial-gradient(circle at 50% 38%, rgba(46, 51, 74, 0.5), transparent 30%),
+          #050711;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        transition: opacity 700ms ease, visibility 700ms ease;
+      }
+
+      #loading.ready {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loading-mark {
+        text-align: center;
+        font-size: 11px;
+      }
+
+      .loading-mark::before {
+        content: "✦";
+        display: block;
+        margin-bottom: 18px;
+        font-size: 32px;
+        animation: pulse 1.4s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        50% {
+          opacity: 0.35;
+          scale: 0.82;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .objective {
+          top: 78px;
+          left: 24px;
+          right: auto;
+          text-align: left;
+        }
+
+        .controls {
+          display: none;
+        }
+
+        #enter-xr {
+          top: 24px;
+        }
+      }
+    </style>
   </head>
-  <body style="margin: 0">
-    <div id="scene-container"></div>
+  <body>
+    <div id="scene-container" aria-label="Immersive wizarding castle"></div>
+
+    <div class="hud" aria-hidden="true">
+      <div class="masthead">
+        <div class="crest">H</div>
+        <div class="title">
+          Hogwarts · Castle of Spells
+          <small>Defence practice · moonlit grounds</small>
+        </div>
+      </div>
+
+      <div class="objective">
+        <div class="objective-label">Current assignment</div>
+        <div class="objective-copy">
+          Awaken the practice wards · <span id="targets-score">0 / 6</span>
+        </div>
+        <div id="monster-status">Inferi stirring inside the castle</div>
+      </div>
+
+      <div id="spell-reticle"></div>
+
+      <div class="spell-card">
+        <div class="spell-label">Equipped spell</div>
+        <div id="active-spell">Lumos Maxima</div>
+        <div id="spell-description">Radiant bolt · precise impact</div>
+      </div>
+
+      <div class="controls">
+        <div>Move <span class="key">WASD</span> Look <span class="key">Mouse</span></div>
+        <div>Cast <span class="key">Click</span> / <span class="key">F</span></div>
+        <div>Change spell <span class="key">1–3</span> / <span class="key">Q</span></div>
+        <div>XR <span class="key">Trigger</span> cast · <span class="key">B / Y</span> change</div>
+        <div id="broom-status">Find the broom in the courtyard</div>
+      </div>
+    </div>
+
+    <button id="enter-xr" type="button">Enter immersive mode</button>
+    <div id="loading"><div class="loading-mark">Summoning the castle</div></div>
+
     <script type="module" src="/src/index.ts"></script>
   </body>
 </html>

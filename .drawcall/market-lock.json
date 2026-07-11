@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "assets": {
+    "stone-bricks-wall-04": {
+      "version": "1.0.0",
+      "type": "texture",
+      "files": [
+        "public/stone-bricks-wall-04_baseColor.png",
+        "public/stone-bricks-wall-04_normal.png",
+        "public/stone-bricks-wall-04_roughness.png",
+        "public/stone-bricks-wall-04_ambientOcclusion.png"
+      ]
+    },
+    "roof-tiles-10": {
+      "version": "1.0.0",
+      "type": "texture",
+      "files": [
+        "public/roof-tiles-10_baseColor.png",
+        "public/roof-tiles-10_normal.png",
+        "public/roof-tiles-10_roughness.png",
+        "public/roof-tiles-10_metallic.png",
+        "public/roof-tiles-10_ambientOcclusion.png"
+      ]
+    },
+    "wood-planks-14": {
+      "version": "1.0.0",
+      "type": "texture",
+      "files": [
+        "public/wood-planks-14_baseColor.png",
+        "public/wood-planks-14_normal.png",
+        "public/wood-planks-14_roughness.png",
+        "public/wood-planks-14_metallic.png",
+        "public/wood-planks-14_ambientOcclusion.png"
+      ]
+    },
+    "cobblestone-02": {
+      "version": "1.0.0",
+      "type": "texture",
+      "files": [
+        "public/cobblestone-02_baseColor.png",
+        "public/cobblestone-02_normal.png",
+        "public/cobblestone-02_roughness.png"
+      ]
+    },
+    "grass-with-rocks-01": {
+      "version": "1.0.0",
+      "type": "texture",
+      "files": [
+        "public/grass-with-rocks-01_baseColor.png",
+        "public/grass-with-rocks-01_normal.png",
+        "public/grass-with-rocks-01_roughness.png",
+        "public/grass-with-rocks-01_ambientOcclusion.png"
+      ]
+    },
+    "spirit-blast-magic-lantern-fire-sound-effect-mystical-whoosh-and-crackle-ethereal-energy": {
+      "version": "1.0.0",
+      "type": "sound-effect",
+      "files": [
+        "public/sound-effects/spirit-blast-magic-lantern-fire-sound-effect-mystical-whoosh-and-crackle-ethereal-energy.mp3"
+      ]
+    },
+    "explosion-small": {
+      "version": "1.0.0",
+      "type": "sound-effect",
+      "files": [
+        "public/sound-effects/explosion-small.mp3"
+      ]
+    },
+    "humanoid-undead-zombie": {
+      "version": "1.0.0",
+      "type": "humanoid-model",
+      "files": [
+        "public/humanoid-model/undead zombie character with pale decayed skin cloudy eyes torn everyday clothes patchy hair and hollow cheeks.glb"
+      ]
+    },
+    "quaternius-ual2-zombie-idle-loop": {
+      "version": "1.0.5",
+      "type": "humanoid-animation",
+      "files": [
+        "public/humanoid-animation/quaternius-ual2-zombie-idle-loop.glb"
+      ]
+    },
+    "quaternius-ual2-zombie-walk-fwd-loop": {
+      "version": "1.0.6",
+      "type": "humanoid-animation",
+      "files": [
+        "public/humanoid-animation/quaternius-ual2-zombie-walk-fwd-loop.glb"
+      ]
+    },
+    "quaternius-ual2-zombie-run-fwd-loop": {
+      "version": "1.0.3",
+      "type": "humanoid-animation",
+      "files": [
+        "public/humanoid-animation/quaternius-ual2-zombie-run-fwd-loop.glb"
+      ]
+    },
+    "quaternius-ual2-zombie-scratch": {
+      "version": "1.0.5",
+      "type": "humanoid-animation",
+      "files": [
+        "public/humanoid-animation/quaternius-ual2-zombie-scratch.glb"
+      ]
+    },
+    "quaternius-ual2-hit-knockback": {
+      "version": "1.0.7",
+      "type": "humanoid-animation",
+      "files": [
+        "public/humanoid-animation/quaternius-ual2-hit-knockback.glb"
+      ]
+    },
+    "quaternius-ual1-death01": {
+      "version": "1.0.7",
+      "type": "humanoid-animation",
+      "files": [
+        "public/humanoid-animation/quaternius-ual1-death01.glb"
+      ]
+    }
+  }
+}
