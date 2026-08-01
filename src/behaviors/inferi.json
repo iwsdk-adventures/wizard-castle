@@ -7,7 +7,7 @@
         "type": "loop",
         "characterBehavior": {
           "type": "animation",
-          "url": "/humanoid-animation/quaternius-ual2-zombie-idle-loop.glb"
+          "url": "./humanoid-animation/quaternius-ual2-zombie-idle-loop.glb"
         }
       },
       "transitions": {
@@ -38,7 +38,7 @@
         "type": "loop",
         "characterBehavior": {
           "type": "animation",
-          "url": "/humanoid-animation/quaternius-ual2-zombie-walk-fwd-loop.glb",
+          "url": "./humanoid-animation/quaternius-ual2-zombie-walk-fwd-loop.glb",
           "movement": { "speed": 1.15, "allowedDirections": ["forward"] }
         }
       },
@@ -58,7 +58,7 @@
         "type": "loop",
         "characterBehavior": {
           "type": "animation",
-          "url": "/humanoid-animation/quaternius-ual2-zombie-run-fwd-loop.glb",
+          "url": "./humanoid-animation/quaternius-ual2-zombie-run-fwd-loop.glb",
           "movement": { "speed": 2.7, "allowedDirections": ["forward"] }
         }
       },
@@ -85,7 +85,7 @@
     "attack": {
       "characterBehavior": {
         "type": "animation",
-        "url": "/humanoid-animation/quaternius-ual2-zombie-scratch.glb",
+        "url": "./humanoid-animation/quaternius-ual2-zombie-scratch.glb",
         "effects": [{ "name": "attackImpact", "at": 0.58 }]
       },
       "onComplete": "idle",
@@ -97,7 +97,7 @@
     "hit": {
       "characterBehavior": {
         "type": "animation",
-        "url": "/humanoid-animation/quaternius-ual2-hit-knockback.glb"
+        "url": "./humanoid-animation/quaternius-ual2-hit-knockback.glb"
       },
       "onComplete": "idle",
       "transitions": {
@@ -107,7 +107,7 @@
     "death": {
       "characterBehavior": {
         "type": "animation",
-        "url": "/humanoid-animation/quaternius-ual1-death01.glb"
+        "url": "./humanoid-animation/quaternius-ual1-death01.glb"
       },
       "onComplete": "down"
     },

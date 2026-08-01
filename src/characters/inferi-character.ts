@@ -17,7 +17,7 @@ export const characterBehavior = {
         "type": "loop",
         "characterBehavior": {
           "type": "animation",
-          "url": "/humanoid-animation/quaternius-ual2-zombie-idle-loop.glb"
+          "url": "./humanoid-animation/quaternius-ual2-zombie-idle-loop.glb"
         }
       },
       "transitions": {
@@ -78,7 +78,7 @@ export const characterBehavior = {
             ],
             "speed": 1.15
           },
-          "url": "/humanoid-animation/quaternius-ual2-zombie-walk-fwd-loop.glb"
+          "url": "./humanoid-animation/quaternius-ual2-zombie-walk-fwd-loop.glb"
         }
       },
       "transitions": {
@@ -121,7 +121,7 @@ export const characterBehavior = {
             ],
             "speed": 2.7
           },
-          "url": "/humanoid-animation/quaternius-ual2-zombie-run-fwd-loop.glb"
+          "url": "./humanoid-animation/quaternius-ual2-zombie-run-fwd-loop.glb"
         }
       },
       "transitions": {
@@ -174,7 +174,7 @@ export const characterBehavior = {
             "name": "attackImpact"
           }
         ],
-        "url": "/humanoid-animation/quaternius-ual2-zombie-scratch.glb"
+        "url": "./humanoid-animation/quaternius-ual2-zombie-scratch.glb"
       },
       "onComplete": "idle",
       "transitions": {
@@ -193,7 +193,7 @@ export const characterBehavior = {
     "hit": {
       "characterBehavior": {
         "type": "animation",
-        "url": "/humanoid-animation/quaternius-ual2-hit-knockback.glb"
+        "url": "./humanoid-animation/quaternius-ual2-hit-knockback.glb"
       },
       "onComplete": "idle",
       "transitions": {
@@ -207,7 +207,7 @@ export const characterBehavior = {
     "death": {
       "characterBehavior": {
         "type": "animation",
-        "url": "/humanoid-animation/quaternius-ual1-death01.glb"
+        "url": "./humanoid-animation/quaternius-ual1-death01.glb"
       },
       "onComplete": "down"
     },
@@ -252,7 +252,7 @@ export class InferiCharacter extends Group {
 
   static async loadModel() {
     const model = await loadCharacterModel(
-      "/humanoid-model/undead%20zombie%20character%20with%20pale%20decayed%20skin%20cloudy%20eyes%20torn%20everyday%20clothes%20patchy%20hair%20and%20hollow%20cheeks.glb",
+      "./humanoid-model/undead%20zombie%20character%20with%20pale%20decayed%20skin%20cloudy%20eyes%20torn%20everyday%20clothes%20patchy%20hair%20and%20hollow%20cheeks.glb",
       'gltf',
       undefined,
       undefined,

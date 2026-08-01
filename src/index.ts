@@ -60,12 +60,12 @@ const assets: AssetManifest = {
   grassAO: texture("grass-with-rocks-01_ambientOcclusion.png"),
 
   castSound: {
-    url: "/sound-effects/spirit-blast-magic-lantern-fire-sound-effect-mystical-whoosh-and-crackle-ethereal-energy.mp3",
+    url: "./sound-effects/spirit-blast-magic-lantern-fire-sound-effect-mystical-whoosh-and-crackle-ethereal-energy.mp3",
     type: AssetType.Audio,
     priority: "critical",
   },
   impactSound: {
-    url: "/sound-effects/explosion-small.mp3",
+    url: "./sound-effects/explosion-small.mp3",
     type: AssetType.Audio,
     priority: "critical",
   },
@@ -73,7 +73,8 @@ const assets: AssetManifest = {
 
 function texture(fileName: string) {
   return {
-    url: `/${fileName}`,
+    // Document-relative so the build also runs when mounted under a subpath.
+    url: `./${fileName}`,
     type: AssetType.Texture,
     priority: "critical" as const,
   };
